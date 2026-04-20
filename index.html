@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 01 | E-commerce Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Experiment 01</p>
+        <h1>E-commerce Catalog</h1>
+        <p class="lead">
+          Explore nested variants, reviews, aggregation metrics, and stock management in a
+          product model inspired by MongoDB and Mongoose.
+        </p>
+      </div>
+      <div class="metrics-grid" id="metricsGrid"></div>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="card spotlight-card">
+        <div class="card-head">
+          <div>
+            <p class="section-tag">Product Snapshot</p>
+            <h2 id="productName"></h2>
+          </div>
+          <span class="pill" id="productCategory"></span>
+        </div>
+        <p id="productDescription"></p>
+        <div class="variant-grid" id="variantGrid"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="section-tag">Review Support</p>
+            <h2>Customer Feedback</h2>
+          </div>
+        </div>
+        <form id="reviewForm" class="review-form">
+          <label>
+            User ID
+            <input id="userId" type="text" placeholder="65f4a8b7c1e6a8c1f4b8c7d1" required>
+          </label>
+          <label>
+            Rating
+            <select id="rating" required>
+              <option value="5">5</option>
+              <option value="4">4</option>
+              <option value="3">3</option>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </label>
+          <label>
+            Comment
+            <textarea id="comment" rows="3" placeholder="Excellent sound quality" required></textarea>
+          </label>
+          <button type="submit">Add Review</button>
+        </form>
+        <div class="review-list" id="reviewList"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="section-tag">Aggregation</p>
+            <h2>Catalog Analytics</h2>
+          </div>
+        </div>
+        <div class="analytics-list" id="analyticsList"></div>
+        <pre class="code-block"><code>// Sample aggregation pipeline
+[
+  { $unwind: "$variants" },
+  { $group: {
+      _id: "$category",
+      avgPrice: { $avg: "$variants.price" },
+      totalStock: { $sum: "$variants.stock" }
+  } }
+]</code></pre>
+      </article>
+
+      <article class="card full-span">
+        <div class="card-head">
+          <div>
+            <p class="section-tag">Expected Output</p>
+            <h2>Live JSON Preview</h2>
+          </div>
+          <a class="ghost-link" href="catalog-model.js">Open Mongoose Model</a>
+        </div>
+        <pre class="json-preview" id="jsonPreview"></pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
